@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body, html {
+  height: 100%;
+}
+
+/* Main Canvas */
+.canvas {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF5F7;
+  overflow: hidden;
+}
+
+/* Floating Hearts Background */
+.heart-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  font-size: 25px;
+  animation: float 8s infinite linear;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-100vh); }
+}
+
+/* Card */
+.white-card {
+  background: white;
+  padding: 40px;
+  border-radius: 40px;
+  box-shadow: 0 30px 60px rgba(255, 182, 193, 0.3);
+  text-align: center;
+  max-width: 400px;
+  z-index: 10;
+}
+
+.avatar-img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.card-main-title {
+  font-size: 22px;
+  margin-bottom: 25px;
+  font-family: cursive;
+}
+
+.pink-text {
+  color: #FF4D6D;
+}
+
+.button-row {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 50px;
+  font-weight: bold;
+}
+
+.yes-btn {
+  background: #FF4D6D;
+  color: white;
+  padding: 12px 25px;
+}
+
+.no-btn {
+  background: #f7caca;
+  padding: 12px 40px;
+}
+
+/* Success State */
+.success-state {
+  background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 50%, #FF99AC 100%);
+}
+
+.center-content {
+  z-index: 50;
+  text-align: center;
+  color: white;
+}
+
+.hero-text {
+  font-size: 5rem;
+}
+
+.sub-hero-text {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.falling-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.falling-emoji {
+  position: absolute;
+  top: -50px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="canvas" id="app">
+
+  <div class="heart-bg" id="heartBg"></div>
+
+  <div class="white-card" id="proposalCard">
+    <img 
+      src="https://thumbs.dreamstime.com/b/romantic-valentine-day-pink-red-background-heart-shapes-romance-love-concept-wallpaper-romantic-valentine-day-pink-299067277.jpg"
+      class="avatar-img"
+    >
+
+    <h1 class="card-main-title">
+      Will you be my <br>
+      <span class="pink-text">
+        I’ve had a crush on you for a while now, and I’d love to officially take you out.
+        Will you be my Valentine?
+      </span>
+    </h1>
+
+    <div class="button-row">
+      <button class="yes-btn" onclick="acceptProposal()">Yes, I will! ❤️</button>
+      <button class="no-btn" id="noBtn">No</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const heartBg = document.getElementById("heartBg");
+const app = document.getElementById("app");
+const proposalCard = document.getElementById("proposalCard");
+
+/* Floating Hearts */
+for (let i = 0; i < 15; i++) {
+  const heart = document.createElement("div");
+  heart.classList.add("particle");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.top = Math.random() * 100 + "%";
+  heart.style.fontSize = 20 + Math.random() * 20 + "px";
+  heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+  heartBg.appendChild(heart);
+}
+
+/* Move No Button */
+function moveButton() {
+  const padding = 100;
+  const x = Math.random() * (window.innerWidth - padding * 2) + padding;
+  const y = Math.random() * (window.innerHeight - padding * 2) + padding;
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transition = "all 0.6s cubic-bezier(0.23, 1, 0.32, 1)";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+/* Accept Proposal */
+function acceptProposal() {
+  proposalCard.style.display = "none";
+  heartBg.style.display = "none";
+  app.classList.add("success-state");
+
+  const centerContent = document.createElement("div");
+  centerContent.classList.add("center-content");
+  centerContent.innerHTML = `
+    <h1 class="hero-text">I Love You! ❤️</h1>
+    <h2 class="sub-hero-text">Happy Valentine's Day</h2>
+  `;
+  app.appendChild(centerContent);
+
+  const fallingContainer = document.createElement("div");
+  fallingContainer.classList.add("falling-container");
+  app.appendChild(fallingContainer);
+
+  for (let i = 0; i < 30; i++) {
+    const emoji = document.createElement("div");
+    emoji.classList.add("falling-emoji");
+    emoji.innerHTML = i % 2 === 0 ? "🌸" : "❤️";
+    emoji.style.left = Math.random() * 100 + "%";
+    emoji.style.fontSize = 20 + Math.random() * 20 + "px";
+    emoji.style.animationDelay = Math.random() * 3 + "s";
+    fallingContainer.appendChild(emoji);
+  }
+}
+</script>
+
+</body>
+</html>
